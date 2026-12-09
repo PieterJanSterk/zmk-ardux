@@ -1,9 +1,12 @@
-# Normal builds (unchanged)
+---
 include:
+  # Normal everyday builds
   - board: nice_nano_v2
     shield: the_paintbrush_left
   - board: nice_nano_v2
     shield: the_paintbrush_right
+  - board: nice_nano_v2
+    shield: settings_reset
 
   # DEBUG builds: USB serial logging + verbose display/I2C logs.
   # Flash these only while troubleshooting (logging uses extra power).
