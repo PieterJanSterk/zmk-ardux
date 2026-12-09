@@ -15,12 +15,20 @@ Only the Paintbrush on a nice!nano v2 is used; other ARDUX boards were removed.
   breaks the Kconfig step. Use the snippet instead.
 
 ## Layout of the Paintbrush shield (`config/boards/shields/the_paintbrush/`)
-- `the_paintbrush_left.keymap`: Belgian AZERTY keymap and layers (hold-tap layers).
-- `ardux.dtsi` (in this folder): Belgian ARDUX combos used by the left half.
+- `the_paintbrush_layers.dtsi`: the layers, shared by BOTH halves. Rows are
+  written once in left-hand order with `ARDUX_ROW(a,b,c,d)`.
+- `the_paintbrush_left.keymap` / `the_paintbrush_right.keymap`: only define the
+  matrix positions (`KEY_*`) and `ARDUX_ROW` (left keeps the order, right reverses
+  it), then include `ardux.dtsi` and the layers. Edit layers in ONE place.
+- `ardux.dtsi` (in this folder): Belgian ARDUX combos, hold-taps and macros for
+  both halves.
 - `keys_fr_belgian.h`: `FR_*` keycodes. Letters are sent as the HID usage a
   Belgian AZERTY host expects, so the host (or Draftling) must be on AZERTY.
-- The right half includes `config/ardux.dtsi` (stock ARDUX), not the Belgian copy.
-- Position order on the left half: S T R A (top), O I Y E (bottom).
+- Position order: left S T R A / O I Y E, right A R T S / E Y I O. Both halves
+  wire the same pin to the same letter; the right overlay only numbers the
+  positions in reverse.
+- `config/ardux.dtsi` is the stock upstream ARDUX file and is no longer used by
+  the Paintbrush.
 
 ## Conventions
 - Comment all keymap and config changes so they stay maintainable.
