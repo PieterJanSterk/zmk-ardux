@@ -1,0 +1,145 @@
+/*
+ * Shared layer definitions for the Paintbrush (Belgian AZERTY, ARDUX).
+ *
+ * Used by BOTH the_paintbrush_left.keymap and the_paintbrush_right.keymap, so
+ * the two halves always have the same layers. Every row is written in LEFT-hand
+ * order (left to right: S T R A / O I Y E) through ARDUX_ROW(). Each keymap
+ * defines ARDUX_ROW(): the left half keeps the order, the right half reverses
+ * it, which gives a perfect mirror image (A and E stay on the index fingers).
+ *
+ * The including keymap must define, before including this file:
+ *   ARDUX_ROW(a,b,c,d), LEADING_NONES, MIDDLE_NONES, TRAILING_NONES,
+ *   and include ardux.dtsi (layer ids, hold-taps, combos, eq_macro).
+ *
+ * Hold keys (same letter on both halves):
+ *   Hold S -> Numbers      Hold A -> Parentheticals
+ *   Hold E -> Symbols      Hold O -> Custom
+ */
+
+/ {
+    keymap {
+        compatible = "zmk,keymap";
+
+        base {
+            display-name = "Base";
+            bindings = <
+                LEADING_NONES
+                ARDUX_ROW(&layer_numbers_kp LAYER_ID_NUMBERS FR_S,  &kp FR_T,  &kp FR_R,  &layer_parentheticals_kp LAYER_ID_PARENTHETICALS FR_A)
+                MIDDLE_NONES
+                ARDUX_ROW(&layer_custom_kp LAYER_ID_CUSTOM FR_O,    &kp FR_I,  &kp FR_Y,  &layer_symbols_kp LAYER_ID_SYMBOLS FR_E)
+                TRAILING_NONES
+            >;
+        };
+
+        numbers {
+            display-name = "Number";
+            /*
+             * Top row (left hand order): hold  3  2  1
+             * Bottom row:                ,     6  5  4
+             * Combos: 7=AR  8=RT  9=EY  0=YI
+             */
+            bindings = <
+                LEADING_NONES
+                ARDUX_ROW(&mo LAYER_ID_NUMBERS,  &kp FR_N3,  &kp FR_N2,  &kp FR_N1)
+                MIDDLE_NONES
+                ARDUX_ROW(&kp FR_COMMA,          &kp FR_N6,  &kp FR_N5,  &kp FR_N4)
+                TRAILING_NONES
+            >;
+        };
+
+        symbols {
+            display-name = "Symbol";
+            /*
+             * Hold E, then press:
+             *   S -> +    T -> !    R -> ?    A -> .
+             *   O -> =    I -> -    Y -> _    E -> (hold)
+             */
+            bindings = <
+                LEADING_NONES
+                ARDUX_ROW(&kp FR_PLUS,  &kp FR_EXCL,  &kp FR_QMARK,  &kp FR_DOT)
+                MIDDLE_NONES
+                ARDUX_ROW(&eq_macro,    &kp FR_MINUS, &kp FR_UNDER,  &mo LAYER_ID_SYMBOLS)
+                TRAILING_NONES
+            >;
+        };
+
+        parentheticals {
+            display-name = "Paren";
+            /*
+             * Hold A, then press:
+             *   S -> {    T -> (    R -> )    A -> (hold)
+             *   O -> }    I -> ]    Y -> [    E -> none
+             */
+            bindings = <
+                LEADING_NONES
+                ARDUX_ROW(&kp FR_LBRC,  &kp FR_LPAR,  &kp FR_RPAR,  &mo LAYER_ID_PARENTHETICALS)
+                MIDDLE_NONES
+                ARDUX_ROW(&kp FR_RBRC,  &kp FR_RBKT,  &kp FR_LBKT,  &none)
+                TRAILING_NONES
+            >;
+        };
+
+        navigation {
+            display-name = "Nav";
+            /*
+             * Top row:    PgUp  Home  Up    End
+             * Bottom row: PgDn  Left  Down  Right
+             */
+            bindings = <
+                LEADING_NONES
+                ARDUX_ROW(&kp PG_UP,  &kp HOME,  &kp UP,    &kp END)
+                MIDDLE_NONES
+                ARDUX_ROW(&kp PG_DN,  &kp LEFT,  &kp DOWN,  &kp RIGHT)
+                TRAILING_NONES
+            >;
+        };
+
+        bt {
+            display-name = "BT";
+            /*
+             * Top row:    BLE   BT2   BT1   BT0
+             * Bottom row: USB   BT5   BT4   BT3
+             */
+            bindings = <
+                LEADING_NONES
+                ARDUX_ROW(&out OUT_BLE,  &bt BT_SEL 2,  &bt BT_SEL 1,  &bt BT_SEL 0)
+                MIDDLE_NONES
+                ARDUX_ROW(&out OUT_USB,  &bt BT_SEL 5,  &bt BT_SEL 4,  &bt BT_SEL 3)
+                TRAILING_NONES
+            >;
+        };
+
+        mouse {
+            display-name = "Mouse";
+            /*
+             * Top row:    Scroll Up   Right click  Mouse Up    Left click
+             * Bottom row: Scroll Down Mouse Left   Mouse Down  Mouse Right
+             */
+            bindings = <
+                LEADING_NONES
+                ARDUX_ROW(&msc SCRL_UP,    &mkp RCLK,       &mmv MOVE_UP,    &mkp LCLK)
+                MIDDLE_NONES
+                ARDUX_ROW(&msc SCRL_DOWN,  &mmv MOVE_LEFT,  &mmv MOVE_DOWN,  &mmv MOVE_RIGHT)
+                TRAILING_NONES
+            >;
+        };
+
+        custom {
+            display-name = "Custom";
+            /*
+             * Hold O, then press:
+             *   S -> EP_TOG (toggles OLED power; test key, remove once the screen works)
+             *   T -> Volume Up   R -> Play/Pause   A -> Mute
+             *   O -> (hold)
+             *   I -> Volume Down Y -> Previous     E -> Next track
+             */
+            bindings = <
+                LEADING_NONES
+                ARDUX_ROW(&ext_power EP_TOG,     &kp C_VOL_UP,  &kp C_PP,    &kp C_MUTE)
+                MIDDLE_NONES
+                ARDUX_ROW(&mo LAYER_ID_CUSTOM,   &kp C_VOL_DN,  &kp C_PREV,  &kp C_NEXT)
+                TRAILING_NONES
+            >;
+        };
+    };
+};
