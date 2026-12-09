@@ -162,7 +162,7 @@
         // FR_DOT   = LS(COMMA key) = .
         // FR_FSLH  = LS(PERIOD key) = /
         // FR_EXCL  = 8 key unshifted = !
-        combo_comma        { layers = <LAYER_ID_BASE>; timeout-ms = <TIMEOUT_COMBO_2>; key-positions = <KEY_A KEY_E>; bindings = <&kp FR_COMMA>; };
+        combo_comma        { layers = <LAYER_ID_BASE>; timeout-ms = <TIMEOUT_COMBO_2>; key-positions = <KEY_A KEY_Y>; bindings = <&kp FR_COMMA>; };
         combo_period       { layers = <LAYER_ID_BASE>; timeout-ms = <TIMEOUT_COMBO_2>; key-positions = <KEY_A KEY_I>; bindings = <&kp FR_DOT>; };
         combo_slash        { layers = <LAYER_ID_BASE>; timeout-ms = <TIMEOUT_COMBO_2>; key-positions = <KEY_A KEY_O>; bindings = <&kp FR_FSLH>; };
         combo_exclamation  { layers = <LAYER_ID_BASE>; timeout-ms = <TIMEOUT_COMBO_2>; key-positions = <KEY_T KEY_I>; bindings = <&kp FR_EXCL>; };
