@@ -142,7 +142,9 @@
         combo_alt          { timeout-ms = <TIMEOUT_COMBO_2>; key-positions = <KEY_I KEY_S>; bindings = <&sk LALT>; };
         combo_backspace    { timeout-ms = <TIMEOUT_COMBO_2>; key-positions = <KEY_E KEY_R>; bindings = <&kp BACKSPACE>; };
         combo_delete       { timeout-ms = <TIMEOUT_COMBO_2>; key-positions = <KEY_I KEY_R>; bindings = <&kp DELETE>; };
-        combo_shift_lock   { timeout-ms = <TIMEOUT_COMBO_2>; key-positions = <KEY_R KEY_Y>; bindings = <&kt LSHFT>; };
+        // R+Y was a shift LOCK (&kt LSHFT). It clashed with Caps Lock on Windows (they cancel
+        // each other), so it is gone. Caps Lock stays on A+O+I+Y. R+Y is now a double quote.
+        combo_double_quote { layers = <LAYER_ID_BASE>; timeout-ms = <TIMEOUT_COMBO_2>; key-positions = <KEY_R KEY_Y>; bindings = <&kp FR_DQT>; };
 
         // --- 2-key letter combos (base layer) ---
         combo_b  { layers = <LAYER_ID_BASE>; timeout-ms = <TIMEOUT_COMBO_2>; key-positions = <KEY_E KEY_O>; bindings = <&kp FR_B>; };
@@ -166,6 +168,7 @@
         combo_period       { layers = <LAYER_ID_BASE>; timeout-ms = <TIMEOUT_COMBO_2>; key-positions = <KEY_A KEY_I>; bindings = <&kp FR_DOT>; };
         combo_slash        { layers = <LAYER_ID_BASE>; timeout-ms = <TIMEOUT_COMBO_2>; key-positions = <KEY_A KEY_O>; bindings = <&kp FR_FSLH>; };
         combo_exclamation  { layers = <LAYER_ID_BASE>; timeout-ms = <TIMEOUT_COMBO_2>; key-positions = <KEY_T KEY_I>; bindings = <&kp FR_EXCL>; };
+        combo_question     { layers = <LAYER_ID_BASE>; timeout-ms = <TIMEOUT_COMBO_2>; key-positions = <KEY_S KEY_O>; bindings = <&kp FR_QMARK>; };
 
         // --- Number layer combos (7, 8, 9, 0) ---
         combo_seven { layers = <LAYER_ID_NUMBERS>; timeout-ms = <TIMEOUT_COMBO_2>; key-positions = <KEY_A KEY_R>; bindings = <&kp FR_N7>; };
@@ -200,5 +203,9 @@
 
         combo_z         { layers = <LAYER_ID_BASE>; timeout-ms = <TIMEOUT_COMBO_4>; key-positions = <KEY_A KEY_R KEY_T KEY_S>; bindings = <&kp FR_Z>; };
         combo_caps_lock { layers = <LAYER_ID_BASE>; timeout-ms = <TIMEOUT_COMBO_4>; key-positions = <KEY_O KEY_I KEY_Y KEY_A>; bindings = <&kp CAPS>; };
+
+        // CLR: all 8 keys at once. Jumps back to the base layer, which ends any toggled layer
+        // (Navigation, Mouse, BT). Longer timeout than the other combos so 8 keys fit in the window.
+        combo_clear { timeout-ms = <400>; key-positions = <KEY_S KEY_T KEY_R KEY_A KEY_O KEY_I KEY_Y KEY_E>; bindings = <&to LAYER_ID_BASE>; };
     };
 };
