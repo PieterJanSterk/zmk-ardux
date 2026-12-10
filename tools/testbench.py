@@ -354,8 +354,15 @@ def run_live(port, bench):
             if ser is None:
                 try:
                     ser = serial.Serial(port, 115200, timeout=0.2)
+                    # The keyboard's USB log only talks while the host
+                    # asserts DTR/RTS (like a terminal program does).
+                    ser.dtr = True
+                    ser.rts = True
                     bench.say("# connected to %s" % port)
                     buf = b""
+                    t_open = time.monotonic()
+                    got_data = False
+                    warned = False
                 except (serial.SerialException, OSError):
                     time.sleep(0.5)     # not there yet, try again
                     continue
@@ -371,6 +378,12 @@ def run_live(port, bench):
                 ser = None
                 continue
             now = time.monotonic()
+            if chunk:
+                got_data = True
+            elif not got_data and not warned and now - t_open > 10:
+                warned = True
+                bench.say("# WARNING: 10 s and no log text at all from %s. "
+                          "Wrong port, or the log is not streaming." % port)
             buf += chunk
             while b"\n" in buf:
                 line, buf = buf.split(b"\n", 1)

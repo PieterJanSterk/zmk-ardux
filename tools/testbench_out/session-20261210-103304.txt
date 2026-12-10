@@ -1,0 +1,2 @@
+# Paintbrush test bench, half=left, started 2026-12-10T10:33:04
+# connected to COM17
