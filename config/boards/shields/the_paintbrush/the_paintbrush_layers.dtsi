@@ -9,7 +9,7 @@
  *
  * The including keymap must define, before including this file:
  *   ARDUX_ROW(a,b,c,d), LEADING_NONES, MIDDLE_NONES, TRAILING_NONES,
- *   and include ardux.dtsi (layer ids, hold-taps, combos, eq_macro).
+ *   and include ardux.dtsi (layer ids, hold-taps, combos).
  *
  * Hold keys (same letter on both halves):
  *   Hold S -> Numbers      Hold A -> Math and marks (( ) : x # * %)
@@ -127,19 +127,22 @@
         };
 
         custom {
-            display-name = "Custom";
+            display-name = "Shortcuts";
             /*
-             * Hold O, then press:
-             *   S -> EP_TOG (toggles OLED power; test key, remove once the screen works)
-             *   T -> Volume Up   R -> Play/Pause   A -> Mute
-             *   O -> (hold)
-             *   I -> Volume Down Y -> Previous     E -> Next track
+             * Hold O, then press (Ctrl shortcuts are for Draftling):
+             *   S -> Ctrl+S  Save        T -> Ctrl+M  Menu
+             *   R -> Ctrl+W  WiFi        A -> Volume up
+             *   O -> (hold)              I -> Ctrl+G  Git sync
+             *   Y -> (free, empty)       E -> Volume down
+             * The Ctrl combos use the same Belgian-compensated key codes as the rest of the
+             * keyboard, so Draftling must be set to an AZERTY layout (Ctrl+M and Ctrl+W
+             * would land on the wrong key on a US layout).
              */
             bindings = <
                 LEADING_NONES
-                ARDUX_ROW(&ext_power EP_TOG,     &kp C_VOL_UP,  &kp C_PP,    &kp C_MUTE)
+                ARDUX_ROW(&kp LC(FR_S),        &kp LC(FR_M),  &kp LC(FR_W),  &kp C_VOL_UP)
                 MIDDLE_NONES
-                ARDUX_ROW(&mo LAYER_ID_CUSTOM,   &kp C_VOL_DN,  &kp C_PREV,  &kp C_NEXT)
+                ARDUX_ROW(&mo LAYER_ID_CUSTOM, &kp LC(FR_G),  &none,         &kp C_VOL_DN)
                 TRAILING_NONES
             >;
         };
