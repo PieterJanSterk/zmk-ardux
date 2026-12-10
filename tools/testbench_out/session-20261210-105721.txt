@@ -1,0 +1,3 @@
+# Paintbrush test bench, half=left, started 2026-12-10T10:57:21
+# connected to COM17
+# log data is flowing (first bytes after 1.9 s)

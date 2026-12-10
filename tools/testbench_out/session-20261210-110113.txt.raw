@@ -1,0 +1,205 @@
+[00:31:17.622,131] [0m<dbg> zmk: connected: Connected thread: 0x20005ee8[0m
+[00:31:17.622,253] [0m<dbg> zmk: connected: Connected F8:6D:CC:64:38:2D (public)[0m
+[00:31:17.622,253] [0m<dbg> zmk: update_advertising: advertising from 0 to 2[0m
+[00:31:19.566,741] [0m<dbg> zmk: disconnected: Disconnected from F8:6D:CC:64:38:2D (public) (reason 0x13)[0m
+[00:31:19.566,802] [0m<dbg> zmk: update_advertising: advertising from 2 to 2[0m
+[00:31:20.386,810] [0m<dbg> zmk: connected: Connected thread: 0x20005ee8[0m
+[00:31:20.386,901] [0m<dbg> zmk: connected: Connected F8:6D:CC:64:38:2D (public)[0m
+[00:31:20.386,901] [0m<dbg> zmk: update_advertising: advertising from 0 to 2[0m
+[00:31:21.839,263] [0m<dbg> zmk: le_param_updated: F8:6D:CC:64:38:2D (public): interval 6 latency 0 timeout 400[0m
+[00:31:21.871,978] [0m<dbg> zmk: disconnected: Disconnected from F8:6D:CC:64:38:2D (public) (reason 0x13)[0m
+[00:31:21.872,039] [0m<dbg> zmk: update_advertising: advertising from 2 to 2[0m
+[00:31:23.384,094] [0m<dbg> zmk: kscan_direct_read: Sending event at 0,3 state on[0m
+[00:31:23.384,185] [0m<dbg> zmk: zmk_physical_layouts_kscan_process_msgq: Row: 0, col: 3, position: 3, pressed: true[0m
+[00:31:23.384,246] [0m<dbg> zmk: position_state_changed_listener: 3 bubble (no undecided hold_tap active)[0m
+[00:31:23.384,277] [0m<dbg> zmk: position_state_down: combo: capturing position event 3[0m
+[00:31:23.384,368] [0m<dbg> zmk: zmk_event_manager_handle_from: Listener captured the event[0m
+[00:31:23.385,101] [0m<dbg> zmk: vddh_sample_fetch: ADC raw 3024 ~ 4425 mV => 100%[0m
+[00:31:23.434,204] [0m<dbg> zmk: connected: Connected thread: 0x20005ee8[0m
+[00:31:23.434,295] [0m<dbg> zmk: connected: Connected F8:6D:CC:64:38:2D (public)[0m
+[00:31:23.434,295] [0m<dbg> zmk: update_advertising: advertising from 0 to 2[0m
+[00:31:23.438,110] [0m<dbg> zmk: kscan_direct_read: Sending event at 0,3 state off[0m
+[00:31:23.438,232] [0m<dbg> zmk: zmk_physical_layouts_kscan_process_msgq: Row: 0, col: 3, position: 3, pressed: false[0m
+[00:31:23.438,262] [0m<dbg> zmk: position_state_changed_listener: 3 bubble (no undecided hold_tap active)[0m
+[00:31:23.438,293] [0m<dbg> zmk: release_pressed_keys: combo: releasing position event 3[0m
+[00:31:23.438,323] [0m<dbg> zmk: zmk_keymap_apply_position_state: layer_id: 0 position: 3, binding name: layer_parentheticals_kp[0m
+[00:31:23.438,415] [0m<dbg> zmk: on_hold_tap_binding_pressed: 3 new undecided hold_tap[0m
+[00:31:23.438,476] [0m<dbg> zmk: zmk_keymap_apply_position_state: layer_id: 0 position: 3, binding name: layer_parentheticals_kp[0m
+[00:31:23.438,629] [0m<dbg> zmk: decide_hold_tap: 3 decided tap (tap-preferred decision moment key-up)[0m
+[00:31:23.438,659] [0m<dbg> zmk: on_keymap_binding_pressed: position 3 keycode 0x70014[0m
+[00:31:23.438,690] [0m<dbg> zmk: hid_listener_keycode_pressed: usage_page 0x07 keycode 0x14 implicit_mods 0x00 explicit_mods 0x00[0m
+[00:31:23.438,720] [0m<dbg> zmk: zmk_hid_implicit_modifiers_press: Modifiers set to 0x00[0m
+[00:31:23.438,720] [0m<dbg> zmk: zmk_endpoints_send_report: usage page 0x07[0m
+[00:31:23.438,781] [0m<dbg> zmk: zmk_ble_handle_key_user: key 20[0m
+[00:31:23.438,812] [0m<dbg> zmk: zmk_ble_handle_key_user: No connection for passkey entry[0m
+[00:31:23.438,842] [0m<dbg> zmk: on_keymap_binding_released: position 3 keycode 0x70014[0m
+[00:31:23.438,842] [0m<dbg> zmk: wpm_event_listener: key_pressed_count 1 keycode 20[0m
+[00:31:23.438,873] [0m<dbg> zmk: hid_listener_keycode_released: usage_page 0x07 keycode 0x14 implicit_mods 0x00 explicit_mods 0x00[0m
+[00:31:23.438,903] [0m<dbg> zmk: zmk_hid_implicit_modifiers_release: Modifiers set to 0x00[0m
+[00:31:23.438,903] [0m<dbg> zmk: zmk_endpoints_send_report: usage page 0x07[0m
+[00:31:23.439,025] [0m<dbg> zmk: zmk_ble_handle_key_user: key 20[0m
+[00:31:23.439,056] [0m<dbg> zmk: zmk_ble_handle_key_user: No connection for passkey entry[0m
+[00:31:23.439,056] [0m<dbg> zmk: on_hold_tap_binding_released: 3 cleaning up hold-tap[0m
+[00:31:24.390,350] [0m<dbg> zmk: wpm_work_handler: Raised WPM state changed 3 wpm_update_counter 4[0m
+[00:31:24.884,521] [0m<dbg> zmk: le_param_updated: F8:6D:CC:64:38:2D (public): interval 6 latency 0 timeout 400[0m
+[00:31:24.909,698] [0m<dbg> zmk: disconnected: Disconnected from F8:6D:CC:64:38:2D (public) (reason 0x13)[0m
+[00:31:24.909,729] [0m<dbg> zmk: update_advertising: advertising from 2 to 2[0m
+[00:31:25.353,027] [0m<dbg> zmk: connected: Connected thread: 0x20005ee8[0m
+[00:31:25.353,118] [0m<dbg> zmk: connected: Connected F8:6D:CC:64:38:2D (public)[0m
+[00:31:25.353,118] [0m<dbg> zmk: update_advertising: advertising from 0 to 2[0m
+[00:31:25.390,350] [0m<dbg> zmk: wpm_work_handler: Raised WPM state changed 2 wpm_update_counter 5[0m
+[00:31:26.390,319] [0m<dbg> zmk: wpm_work_handler: Raised WPM state changed 0 wpm_update_counter 1[0m
+[00:31:26.395,111] [0m<dbg> zmk: kscan_direct_read: Sending event at 0,7 state on[0m
+[00:31:26.395,202] [0m<dbg> zmk: zmk_physical_layouts_kscan_process_msgq: Row: 0, col: 7, position: 7, pressed: true[0m
+[00:31:26.395,202] [0m<dbg> zmk: position_state_changed_listener: 7 bubble (no undecided hold_tap active)[0m
+[00:31:26.395,263] [0m<dbg> zmk: position_state_down: combo: capturing position event 7[0m
+[00:31:26.395,294] [0m<dbg> zmk: zmk_event_manager_handle_from: Listener captured the event[0m
+[00:31:26.399,108] [0m<dbg> zmk: kscan_direct_read: Sending event at 0,3 state on[0m
+[00:31:26.399,200] [0m<dbg> zmk: zmk_physical_layouts_kscan_process_msgq: Row: 0, col: 3, position: 3, pressed: true[0m
+[00:31:26.399,200] [0m<dbg> zmk: position_state_changed_listener: 3 bubble (no undecided hold_tap active)[0m
+[00:31:26.399,230] [0m<dbg> zmk: filter_timed_out_candidates: after filtering out timed out combo candidates: remaining_candidates=12 timestamp=1886399[0m
+[00:31:26.399,261] [0m<dbg> zmk: filter_candidates: combo matches after filter 2[0m
+[00:31:26.399,291] [0m<dbg> zmk: position_state_down: combo: capturing position event 3[0m
+[00:31:26.399,291] [0m<dbg> zmk: zmk_event_manager_handle_from: Listener captured the event[0m
+[00:31:26.485,107] [0m<dbg> zmk: kscan_direct_read: Sending event at 0,7 state off[0m
+[00:31:26.485,137] [0m<dbg> zmk: kscan_direct_read: Sending event at 0,3 state off[0m
+[00:31:26.485,290] [0m<dbg> zmk: zmk_physical_layouts_kscan_process_msgq: Row: 0, col: 7, position: 7, pressed: false[0m
+[00:31:26.485,290] [0m<dbg> zmk: position_state_changed_listener: 7 bubble (no undecided hold_tap active)[0m
+[00:31:26.485,351] [0m<dbg> zmk: on_keymap_binding_pressed: position 8 keycode 0x70028[0m
+[00:31:26.485,382] [0m<dbg> zmk: hid_listener_keycode_pressed: usage_page 0x07 keycode 0x28 implicit_mods 0x00 explicit_mods 0x00[0m
+[00:31:26.485,412] [0m<dbg> zmk: zmk_hid_implicit_modifiers_press: Modifiers set to 0x00[0m
+[00:31:26.485,412] [0m<dbg> zmk: zmk_endpoints_send_report: usage page 0x07[0m
+[00:31:26.485,473] [0m<dbg> zmk: zmk_ble_handle_key_user: key 40[0m
+[00:31:26.485,473] [0m<dbg> zmk: zmk_ble_handle_key_user: No connection for passkey entry[0m
+[00:31:26.485,534] [0m<dbg> zmk: on_keymap_binding_released: position 8 keycode 0x70028[0m
+[00:31:26.485,565] [0m<dbg> zmk: wpm_event_listener: key_pressed_count 1 keycode 40[0m
+[00:31:26.485,595] [0m<dbg> zmk: hid_listener_keycode_released: usage_page 0x07 keycode 0x28 implicit_mods 0x00 explicit_mods 0x00[0m
+[00:31:26.485,595] [0m<dbg> zmk: zmk_hid_implicit_modifiers_release: Modifiers set to 0x00[0m
+[00:31:26.485,626] [0m<dbg> zmk: zmk_endpoints_send_report: usage page 0x07[0m
+[00:31:26.486,206] [0m<dbg> zmk: zmk_ble_handle_key_user: key 40[0m
+[00:31:26.486,206] [0m<dbg> zmk: zmk_ble_handle_key_user: No connection for passkey entry[0m
+[00:31:26.486,236] [0m<dbg> zmk: zmk_event_manager_handle_from: Listener handled the event[0m
+[00:31:26.486,267] [0m<dbg> zmk: zmk_physical_layouts_kscan_process_msgq: Row: 0, col: 3, position: 3, pressed: false[0m
+[00:31:26.486,297] [0m<dbg> zmk: position_state_changed_listener: 3 bubble (no undecided hold_tap active)[0m
+[00:31:26.486,328] [0m<dbg> zmk: zmk_event_manager_handle_from: Listener handled the event[0m
+[00:31:26.804,656] [0m<dbg> zmk: le_param_updated: F8:6D:CC:64:38:2D (public): interval 6 latency 0 timeout 400[0m
+[00:31:26.829,833] [0m<dbg> zmk: disconnected: Disconnected from F8:6D:CC:64:38:2D (public) (reason 0x13)[0m
+[00:31:26.829,864] [0m<dbg> zmk: update_advertising: advertising from 2 to 2[0m
+[00:31:27.390,350] [0m<dbg> zmk: wpm_work_handler: Raised WPM state changed 6 wpm_update_counter 2[0m
+[00:31:28.083,465] [0m<dbg> zmk: connected: Connected thread: 0x20005ee8[0m
+[00:31:28.083,557] [0m<dbg> zmk: connected: Connected F8:6D:CC:64:38:2D (public)[0m
+[00:31:28.083,557] [0m<dbg> zmk: update_advertising: advertising from 0 to 2[0m
+[00:31:28.390,319] [0m<dbg> zmk: wpm_work_handler: Raised WPM state changed 4 wpm_update_counter 3[0m
+[00:31:28.606,231] [0m<dbg> zmk: disconnected: Disconnected from F8:6D:CC:64:38:2D (public) (reason 0x13)[0m
+[00:31:28.606,262] [0m<dbg> zmk: update_advertising: advertising from 2 to 2[0m
+[00:31:28.715,057] [0m<dbg> zmk: connected: Connected thread: 0x20005ee8[0m
+[00:31:28.715,148] [0m<dbg> zmk: connected: Connected F8:6D:CC:64:38:2D (public)[0m
+[00:31:28.715,179] [0m<dbg> zmk: update_advertising: advertising from 0 to 2[0m
+[00:31:29.236,114] [0m<dbg> zmk: kscan_direct_read: Sending event at 0,3 state on[0m
+[00:31:29.236,206] [0m<dbg> zmk: zmk_physical_layouts_kscan_process_msgq: Row: 0, col: 3, position: 3, pressed: true[0m
+[00:31:29.236,236] [0m<dbg> zmk: position_state_changed_listener: 3 bubble (no undecided hold_tap active)[0m
+[00:31:29.236,267] [0m<dbg> zmk: position_state_down: combo: capturing position event 3[0m
+[00:31:29.236,297] [0m<dbg> zmk: zmk_event_manager_handle_from: Listener captured the event[0m
+[00:31:29.239,105] [0m<dbg> zmk: kscan_direct_read: Sending event at 0,6 state on[0m
+[00:31:29.239,196] [0m<dbg> zmk: zmk_physical_layouts_kscan_process_msgq: Row: 0, col: 6, position: 6, pressed: true[0m
+[00:31:29.239,227] [0m<dbg> zmk: position_state_changed_listener: 6 bubble (no undecided hold_tap active)[0m
+[00:31:29.239,257] [0m<dbg> zmk: filter_timed_out_candidates: after filtering out timed out combo candidates: remaining_candidates=15 timestamp=1889239[0m
+[00:31:29.239,257] [0m<dbg> zmk: filter_candidates: combo matches after filter 2[0m
+[00:31:29.239,288] [0m<dbg> zmk: position_state_down: combo: capturing position event 6[0m
+[00:31:29.239,318] [0m<dbg> zmk: zmk_event_manager_handle_from: Listener captured the event[0m
+[00:31:29.267,578] [0m<dbg> zmk: disconnected: Disconnected from F8:6D:CC:64:38:2D (public) (reason 0x13)[0m
+[00:31:29.267,639] [0m<dbg> zmk: update_advertising: advertising from 2 to 2[0m
+[00:31:29.311,096] [0m<dbg> zmk: kscan_direct_read: Sending event at 0,6 state off[0m
+[00:31:29.311,187] [0m<dbg> zmk: zmk_physical_layouts_kscan_process_msgq: Row: 0, col: 6, position: 6, pressed: false[0m
+[00:31:29.311,187] [0m<dbg> zmk: position_state_changed_listener: 6 bubble (no undecided hold_tap active)[0m
+[00:31:29.311,248] [0m<dbg> zmk: on_keymap_binding_pressed: position 26 keycode 0x70010[0m
+[00:31:29.311,279] [0m<dbg> zmk: hid_listener_keycode_pressed: usage_page 0x07 keycode 0x10 implicit_mods 0x00 explicit_mods 0x00[0m
+[00:31:29.311,309] [0m<dbg> zmk: zmk_hid_implicit_modifiers_press: Modifiers set to 0x00[0m
+[00:31:29.311,309] [0m<dbg> zmk: zmk_endpoints_send_report: usage page 0x07[0m
+[00:31:29.311,370] [0m<dbg> zmk: zmk_ble_handle_key_user: key 16[0m
+[00:31:29.311,401] [0m<dbg> zmk: zmk_ble_handle_key_user: No connection for passkey entry[0m
+[00:31:29.311,431] [0m<dbg> zmk: on_keymap_binding_released: position 26 keycode 0x70010[0m
+[00:31:29.311,462] [0m<dbg> zmk: wpm_event_listener: key_pressed_count 2 keycode 16[0m
+[00:31:29.311,492] [0m<dbg> zmk: hid_listener_keycode_released: usage_page 0x07 keycode 0x10 implicit_mods 0x00 explicit_mods 0x00[0m
+[00:31:29.311,492] [0m<dbg> zmk: zmk_hid_implicit_modifiers_release: Modifiers set to 0x00[0m
+[00:31:29.311,523] [0m<dbg> zmk: zmk_endpoints_send_report: usage page 0x07[0m
+[00:31:29.312,347] [0m<dbg> zmk: zmk_ble_handle_key_user: key 16[0m
+[00:31:29.312,347] [0m<dbg> zmk: zmk_ble_handle_key_user: No connection for passkey entry[0m
+[00:31:29.312,377] [0m<dbg> zmk: zmk_event_manager_handle_from: Listener handled the event[0m
+[00:31:29.320,098] [0m<dbg> zmk: kscan_direct_read: Sending event at 0,3 state off[0m
+[00:31:29.320,220] [0m<dbg> zmk: zmk_physical_layouts_kscan_process_msgq: Row: 0, col: 3, position: 3, pressed: false[0m
+[00:31:29.320,251] [0m<dbg> zmk: position_state_changed_listener: 3 bubble (no undecided hold_tap active)[0m
+[00:31:29.320,281] [0m<dbg> zmk: zmk_event_manager_handle_from: Listener handled the event[0m
+[00:31:29.390,350] [0m<dbg> zmk: wpm_work_handler: Raised WPM state changed 6 wpm_update_counter 4[0m
+[00:31:30.390,350] [0m<dbg> zmk: wpm_work_handler: Raised WPM state changed 4 wpm_update_counter 5[0m
+[00:31:30.488,189] [0m<dbg> zmk: connected: Connected thread: 0x20005ee8[0m
+[00:31:30.488,281] [0m<dbg> zmk: connected: Connected F8:6D:CC:64:38:2D (public)[0m
+[00:31:30.488,311] [0m<dbg> zmk: update_advertising: advertising from 0 to 2[0m
+[00:31:31.008,880] [0m<dbg> zmk: disconnected: Disconnected from F8:6D:CC:64:38:2D (public) (reason 0x13)[0m
+[00:31:31.008,941] [0m<dbg> zmk: update_advertising: advertising from 2 to 2[0m
+[00:31:31.390,319] [0m<dbg> zmk: wpm_work_handler: Raised WPM state changed 0 wpm_update_counter 1[0m
+[00:31:35.068,115] [0m<dbg> zmk: kscan_direct_read: Sending event at 0,6 state on[0m
+[00:31:35.068,206] [0m<dbg> zmk: zmk_physical_layouts_kscan_process_msgq: Row: 0, col: 6, position: 6, pressed: true[0m
+[00:31:35.068,237] [0m<dbg> zmk: position_state_changed_listener: 6 bubble (no undecided hold_tap active)[0m
+[00:31:35.068,267] [0m<dbg> zmk: position_state_down: combo: capturing position event 6[0m
+[00:31:35.068,298] [0m<dbg> zmk: zmk_event_manager_handle_from: Listener captured the event[0m
+[00:31:35.071,105] [0m<dbg> zmk: kscan_direct_read: Sending event at 0,3 state on[0m
+[00:31:35.071,136] [0m<dbg> zmk: kscan_direct_read: Sending event at 0,5 state on[0m
+[00:31:35.071,228] [0m<dbg> zmk: zmk_physical_layouts_kscan_process_msgq: Row: 0, col: 3, position: 3, pressed: true[0m
+[00:31:35.071,258] [0m<dbg> zmk: position_state_changed_listener: 3 bubble (no undecided hold_tap active)[0m
+[00:31:35.071,289] [0m<dbg> zmk: filter_timed_out_candidates: after filtering out timed out combo candidates: remaining_candidates=13 timestamp=1895071[0m
+[00:31:35.071,319] [0m<dbg> zmk: filter_candidates: combo matches after filter 2[0m
+[00:31:35.071,319] [0m<dbg> zmk: position_state_down: combo: capturing position event 3[0m
+[00:31:35.071,350] [0m<dbg> zmk: zmk_event_manager_handle_from: Listener captured the event[0m
+[00:31:35.071,411] [0m<dbg> zmk: zmk_physical_layouts_kscan_process_msgq: Row: 0, col: 5, position: 5, pressed: true[0m
+[00:31:35.071,411] [0m<dbg> zmk: position_state_changed_listener: 5 bubble (no undecided hold_tap active)[0m
+[00:31:35.071,441] [0m<dbg> zmk: filter_timed_out_candidates: after filtering out timed out combo candidates: remaining_candidates=4 timestamp=1895071[0m
+[00:31:35.071,472] [0m<dbg> zmk: filter_candidates: combo matches after filter 2[0m
+[00:31:35.071,472] [0m<dbg> zmk: position_state_down: combo: capturing position event 5[0m
+[00:31:35.071,502] [0m<dbg> zmk: zmk_event_manager_handle_from: Listener captured the event[0m
+[00:31:35.186,096] [0m<dbg> zmk: kscan_direct_read: Sending event at 0,5 state off[0m
+[00:31:35.186,157] [0m<dbg> zmk: zmk_physical_layouts_kscan_process_msgq: Row: 0, col: 5, position: 5, pressed: false[0m
+[00:31:35.186,187] [0m<dbg> zmk: position_state_changed_listener: 5 bubble (no undecided hold_tap active)[0m
+[00:31:35.186,248] [0m<dbg> zmk: on_keymap_binding_pressed: position 43 keycode 0x70021[0m
+[00:31:35.186,279] [0m<dbg> zmk: hid_listener_keycode_pressed: usage_page 0x07 keycode 0x21 implicit_mods 0x00 explicit_mods 0x00[0m
+[00:31:35.186,340] [0m<dbg> zmk: zmk_hid_implicit_modifiers_press: Modifiers set to 0x00[0m
+[00:31:35.186,340] [0m<dbg> zmk: zmk_endpoints_send_report: usage page 0x07[0m
+[00:31:35.186,401] [0m<dbg> zmk: zmk_ble_handle_key_user: key 33[0m
+[00:31:35.186,401] [0m<dbg> zmk: zmk_ble_handle_key_user: No connection for passkey entry[0m
+[00:31:35.186,462] [0m<dbg> zmk: on_keymap_binding_released: position 43 keycode 0x70021[0m
+[00:31:35.186,492] [0m<dbg> zmk: wpm_event_listener: key_pressed_count 1 keycode 33[0m
+[00:31:35.186,523] [0m<dbg> zmk: hid_listener_keycode_released: usage_page 0x07 keycode 0x21 implicit_mods 0x00 explicit_mods 0x00[0m
+[00:31:35.186,523] [0m<dbg> zmk: zmk_hid_implicit_modifiers_release: Modifiers set to 0x00[0m
+[00:31:35.186,553] [0m<dbg> zmk: zmk_endpoints_send_report: usage page 0x07[0m
+[00:31:35.186,676] [0m<dbg> zmk: zmk_ble_handle_key_user: key 33[0m
+[00:31:35.186,676] [0m<dbg> zmk: zmk_ble_handle_key_user: No connection for passkey entry[0m
+[00:31:35.186,706] [0m<dbg> zmk: zmk_event_manager_handle_from: Listener handled the event[0m
+[00:31:35.192,077] [0m<dbg> zmk: kscan_direct_read: Sending event at 0,6 state off[0m
+[00:31:35.192,169] [0m<dbg> zmk: zmk_physical_layouts_kscan_process_msgq: Row: 0, col: 6, position: 6, pressed: false[0m
+[00:31:35.192,199] [0m<dbg> zmk: position_state_changed_listener: 6 bubble (no undecided hold_tap active)[0m
+[00:31:35.192,230] [0m<dbg> zmk: zmk_event_manager_handle_from: Listener handled the event[0m
+[00:31:35.208,068] [0m<dbg> zmk: kscan_direct_read: Sending event at 0,3 state off[0m
+[00:31:35.208,221] [0m<dbg> zmk: zmk_physical_layouts_kscan_process_msgq: Row: 0, col: 3, position: 3, pressed: false[0m
+[00:31:35.208,251] [0m<dbg> zmk: position_state_changed_listener: 3 bubble (no undecided hold_tap active)[0m
+[00:31:35.208,282] [0m<dbg> zmk: zmk_event_manager_handle_from: Listener handled the event[0m
+[00:31:35.390,350] [0m<dbg> zmk: wpm_work_handler: Raised WPM state changed 2 wpm_update_counter 5[0m
+[00:31:35.854,949] [0m<dbg> zmk: connected: Connected thread: 0x20005ee8[0m
+[00:31:35.855,041] [0m<dbg> zmk: connected: Connected F8:6D:CC:64:38:2D (public)[0m
+[00:31:35.855,072] [0m<dbg> zmk: update_advertising: advertising from 0 to 2[0m
+[00:31:35.934,234] [0m<dbg> zmk: disconnected: Disconnected from F8:6D:CC:64:38:2D (public) (reason 0x13)[0m
+[00:31:35.934,265] [0m<dbg> zmk: update_advertising: advertising from 2 to 2[0m
+[00:31:36.390,319] [0m<dbg> zmk: wpm_work_handler: Raised WPM state changed 0 wpm_update_counter 1[0m
+[00:31:37.962,615] [0m<dbg> zmk: connected: Connected thread: 0x20005ee8[0m
+[00:31:37.962,707] [0m<dbg> zmk: connected: Connected F8:6D:CC:64:38:2D (public)[0m
+[00:31:37.962,738] [0m<dbg> zmk: update_advertising: advertising from 0 to 2[0m
+[00:31:39.441,894] [0m<dbg> zmk: disconnected: Disconnected from F8:6D:CC:64:38:2D (public) (reason 0x13)[0m
+[00:31:39.441,925] [0m<dbg> zmk: update_advertising: advertising from 2 to 2[0m
+[00:31:39.650,939] [0m<dbg> zmk: connected: Connected thread: 0x20005ee8[0m
+[00:31:39.651,031] [0m<dbg> zmk: connected: Connected F8:6D:CC:64:38:2D (public)[0m
+[00:31:39.651,062] [0m<dbg> zmk: update_advertising: advertising from 0 to 2[0m
+[00:31:41.100,646] [0m<dbg> zmk: le_param_updated: F8:6D:CC:64:38:2D (public): interval 6 latency 0 timeout 400[0m
+[00:31:41.125,823] [0m<dbg> zmk: disconnected: Disconnected from F8:6D:CC:64:38:2D (public) (reason 0x13)[0m
+[00:31:41.125,885] [0m<dbg> zmk: update_advertising: advertising from 2 to 2[0m
+[00:31:43.443,511] [0m<dbg> zmk: connected: Connected thread: 0x20005ee8[0m
+[00:31:43.443,603] [0m<dbg> zmk: connected: Connected F8:6D:CC:64:38:2D (public)[0m
+[00:31:43.443,634] [0m<dbg> zmk: update_advertising: advertising from 0 to 2[0m

@@ -32,6 +32,7 @@ Needs only Python 3 (pyserial is imported lazily, replay works without it).
 
 import argparse
 import datetime
+import os
 import pathlib
 import queue
 import re
@@ -132,6 +133,9 @@ ENDPOINT_RE = re.compile(r"Endpoint changed: (\w+)")
 def clean(line):
     """Undo terminal wrapping from copy/paste: it inserts long runs of spaces
     in the middle of words. Real serial data never has them."""
+    # Live serial data also carries ANSI colour codes (ESC[1;33m ...). A
+    # terminal program like PuTTY hides them, so strip them here as well.
+    line = re.sub(r"\x1b\[[0-9;]*[A-Za-z]", "", line)
     return re.sub(r" {10,}", "", line.rstrip("\r\n"))
 
 
@@ -255,6 +259,7 @@ class Bench:
         self.burst = None
         self.count = 0
         self.last_activity = 0.0
+        self.path = out_path
         self.out = open(out_path, "w", encoding="utf-8")
         self.say("# Paintbrush test bench, half=%s, started %s" % (
             half, datetime.datetime.now().isoformat(timespec="seconds")))
@@ -348,6 +353,8 @@ def run_live(port, bench):
 
     ser = None
     buf = b""
+    # Everything received, byte for byte, next to the report (for debugging).
+    raw_dump = open(str(bench.path) + ".raw", "wb") if hasattr(bench, "path") else open(os.devnull, "wb")
     try:
         while True:
             # (Re)open the port if we do not have it.
@@ -356,8 +363,11 @@ def run_live(port, bench):
                     ser = serial.Serial(port, 115200, timeout=0.2)
                     # The keyboard's USB log only talks while the host
                     # asserts DTR/RTS (like a terminal program does).
-                    ser.dtr = True
-                    ser.rts = True
+                    try:
+                        ser.dtr = True
+                        ser.rts = True
+                    except (OSError, ValueError, serial.SerialException):
+                        pass            # some ports cannot do this; harmless
                     bench.say("# connected to %s" % port)
                     buf = b""
                     t_open = time.monotonic()
@@ -378,12 +388,17 @@ def run_live(port, bench):
                 ser = None
                 continue
             now = time.monotonic()
-            if chunk:
+            if chunk and not got_data:
                 got_data = True
-            elif not got_data and not warned and now - t_open > 10:
+                bench.say("# log data is flowing (first bytes after %.1f s)"
+                          % (now - t_open))
+            elif not got_data and not warned and now - t_open > 4:
                 warned = True
-                bench.say("# WARNING: 10 s and no log text at all from %s. "
+                bench.say("# WARNING: 4 s and no log text at all from %s. "
                           "Wrong port, or the log is not streaming." % port)
+            if chunk:
+                raw_dump.write(chunk)
+                raw_dump.flush()
             buf += chunk
             while b"\n" in buf:
                 line, buf = buf.split(b"\n", 1)

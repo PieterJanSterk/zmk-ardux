@@ -1,0 +1,9 @@
+# Paintbrush test bench, half=left, started 2026-12-10T11:02:03
+# connected to COM17
+# log data is flowing (first bytes after 4.0 s)
+#1   keys down: A              | sent: HID-Q (AZERTY: a) | connected: Connected thread: 0x20005ee8; connected: Connected F8:6D:CC:64:38:2D (public)
+#2   keys down: A+E            | sent: Enter
+NOTE: a
+#3   keys down: A+Y            | sent: HID-M (AZERTY: ,)
+#4   keys down: A+Y+I          | sent: HID-4 | combo timed out x1; disconnected: Disconnected from F8:6D:CC:64:38:2D (public) (reason 0x13); connected: Connected thread: 0x20005ee8; connected: Connected F8:6D:CC:64:38:2D (public)
+# done, 4 bursts
