@@ -12,8 +12,8 @@
  *   and include ardux.dtsi (layer ids, hold-taps, combos, eq_macro).
  *
  * Hold keys (same letter on both halves):
- *   Hold S -> Numbers      Hold A -> Parentheticals
- *   Hold E -> Symbols      Hold O -> Custom
+ *   Hold S -> Numbers      Hold A -> Math and marks (( ) : x # * %)
+ *   Hold E -> Symbols      Hold O -> Shortcuts (Draftling + volume)
  */
 
 / {
@@ -52,29 +52,31 @@
             /*
              * Hold E, then press:
              *   S -> +    T -> !    R -> ?    A -> .
-             *   O -> =    I -> -    Y -> _    E -> (hold)
+             *   O -> =    I -> -    Y -> _    E -> (hold)   (= is a plain key now)
              */
             bindings = <
                 LEADING_NONES
                 ARDUX_ROW(&kp FR_PLUS,  &kp FR_EXCL,  &kp FR_QMARK,  &kp FR_DOT)
                 MIDDLE_NONES
-                ARDUX_ROW(&eq_macro,    &kp FR_MINUS, &kp FR_UNDER,  &mo LAYER_ID_SYMBOLS)
+                ARDUX_ROW(&kp FR_EQUAL, &kp FR_MINUS, &kp FR_UNDER,  &mo LAYER_ID_SYMBOLS)
                 TRAILING_NONES
             >;
         };
 
         parentheticals {
-            display-name = "Paren";
+            display-name = "Math";
             /*
-             * Hold A, then press:
-             *   S -> {    T -> (    R -> )    A -> (hold)
-             *   O -> }    I -> ]    Y -> [    E -> none
+             * Layer id keeps the old name (LAYER_ID_PARENTHETICALS); the content is now
+             * what a teacher uses most. Hold A, then press:
+             *   S -> :    T -> (    R -> )    A -> (hold)
+             *   O -> x    I -> #    Y -> *    E -> %
+             * Brackets [ ] and braces { } were removed on purpose (not needed).
              */
             bindings = <
                 LEADING_NONES
-                ARDUX_ROW(&kp FR_LBRC,  &kp FR_LPAR,  &kp FR_RPAR,  &mo LAYER_ID_PARENTHETICALS)
+                ARDUX_ROW(&kp FR_COLON, &kp FR_LPAR, &kp FR_RPAR,  &mo LAYER_ID_PARENTHETICALS)
                 MIDDLE_NONES
-                ARDUX_ROW(&kp FR_RBRC,  &kp FR_RBKT,  &kp FR_LBKT,  &none)
+                ARDUX_ROW(&kp FR_X,     &kp FR_HASH, &kp FR_ASTRK, &kp FR_PRCNT)
                 TRAILING_NONES
             >;
         };

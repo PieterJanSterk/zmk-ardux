@@ -68,26 +68,6 @@
 #define LAYER_ID_CUSTOM         7
 
 // ---------------------------------------------------------------
-// Macros
-// = sign: no direct key on Belgian French, use Windows Alt+numpad
-// ---------------------------------------------------------------
-/ {
-    macros {
-        eq_macro: eq_macro {
-            compatible = "zmk,behavior-macro";
-            #binding-cells = <0>;
-            wait-ms = <10>;
-            tap-ms = <10>;
-            bindings
-                = <&macro_press &kp LALT>
-                , <&macro_tap &kp KP_N0 &kp KP_N6 &kp KP_N1>
-                , <&macro_release &kp LALT>
-                ;
-        };
-    };
-};
-
-// ---------------------------------------------------------------
 // Behaviors
 // ---------------------------------------------------------------
 / {
