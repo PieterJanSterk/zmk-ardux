@@ -108,6 +108,32 @@
 };
 
 // ---------------------------------------------------------------
+// Select + copy macros (used on the Hold-O Shortcuts layer)
+// One tap = extend the selection by one WORD, then copy it (Ctrl+C).
+// Copying after every tap means the selection is already on the clipboard
+// when O is released (ZMK has no "on layer release" hook).
+// Draftling: Ctrl+Shift+Left/Right selects by word, Ctrl+C copies.
+// ---------------------------------------------------------------
+/ {
+    macros {
+        select_word_left: select_word_left {
+            compatible = "zmk,behavior-macro";
+            #binding-cells = <0>;
+            wait-ms = <10>;
+            tap-ms = <10>;
+            bindings = <&macro_tap &kp LC(LS(LEFT))>, <&macro_tap &kp LC(FR_C)>;
+        };
+        select_word_right: select_word_right {
+            compatible = "zmk,behavior-macro";
+            #binding-cells = <0>;
+            wait-ms = <10>;
+            tap-ms = <10>;
+            bindings = <&macro_tap &kp LC(LS(RIGHT))>, <&macro_tap &kp LC(FR_C)>;
+        };
+    };
+};
+
+// ---------------------------------------------------------------
 // Combos
 // All letter keycodes now use FR_ names from keys_fr_belgian.h
 // ---------------------------------------------------------------

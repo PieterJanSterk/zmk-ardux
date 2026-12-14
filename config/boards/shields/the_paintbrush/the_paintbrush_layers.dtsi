@@ -13,7 +13,7 @@
  *
  * Hold keys (same letter on both halves):
  *   Hold S -> Numbers      Hold A -> Math and marks (( ) : x # * %)
- *   Hold E -> Symbols      Hold O -> Shortcuts (Draftling + volume)
+ *   Hold E -> Symbols      Hold O -> Shortcuts (Draftling, volume, select + copy)
  */
 
 / {
@@ -131,18 +131,21 @@
             /*
              * Hold O, then press (Ctrl shortcuts are for Draftling):
              *   S -> Ctrl+S  Save        T -> Ctrl+M  Menu
-             *   R -> Ctrl+W  WiFi        A -> Volume up
+             *   R -> Volume down         A -> Volume up
              *   O -> (hold)              I -> Ctrl+G  Git sync
-             *   Y -> (free, empty)       E -> Volume down
+             *   Y -> Select word left    E -> Select word right
+             * Y / E: each tap extends the selection by one word and copies it (Ctrl+C), so the
+             * selection is on the clipboard when O is released. WiFi (Ctrl+W) is no longer here:
+             * Git sync switches WiFi on by itself.
              * The Ctrl combos use the same Belgian-compensated key codes as the rest of the
              * keyboard, so Draftling must be set to an AZERTY layout (Ctrl+M and Ctrl+W
              * would land on the wrong key on a US layout).
              */
             bindings = <
                 LEADING_NONES
-                ARDUX_ROW(&kp LC(FR_S),        &kp LC(FR_M),  &kp LC(FR_W),  &kp C_VOL_UP)
+                ARDUX_ROW(&kp LC(FR_S),        &kp LC(FR_M),  &kp C_VOL_DN, &kp C_VOL_UP)
                 MIDDLE_NONES
-                ARDUX_ROW(&mo LAYER_ID_CUSTOM, &kp LC(FR_G),  &none,         &kp C_VOL_DN)
+                ARDUX_ROW(&mo LAYER_ID_CUSTOM, &kp LC(FR_G),  &select_word_left, &select_word_right)
                 TRAILING_NONES
             >;
         };
